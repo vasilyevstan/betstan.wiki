@@ -1,7 +1,5 @@
 # BetStan Wiki
 
-Welcome to the betstan wiki!
-
 Operational and product documentation:
 
 - [[Live Betting Production]]
