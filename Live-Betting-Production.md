@@ -272,6 +272,43 @@ Gamemaster archive tombstone before exact optimistic deletes, verifies that
 the active projections are gone, and supports a separately confirmed rollback
 that restores the exact snapshot and removes the tombstone.
 
+When every target projection and cleanup tombstone is already absent,
+`dry-run` and `apply` treat the cleanup as an idempotent zero-write `absent`
+result. Durable bet, settlement, and archive references remain untouched;
+they cannot justify deleting user history or blocking an unrelated release
+after there is no target left to remove. Replayable operational records still
+fail closed in this state, including parked placements, pending updates or
+moderation results, retry records, and active slips. If any target projection
+or tombstone exists, the complete dependency scan remains mandatory before
+mutation. Slip-keyed replay stores are checked through a bounded in-memory
+join from the fixed event's preserved records; those identifiers are never
+written to release evidence.
+
+A blocked cleanup remains a failed data phase even though the cleanup CLI
+emits a structured report before exiting nonzero. The rollout wrapper accepts
+that failed Job only long enough to validate one exact report, normalize its
+allowlisted service, collection, count, and reason code, and write checksummed
+failure evidence bound to the source SHA and workflow attempt. Raw pod logs,
+database documents, connection strings, and user or bet identifiers are
+deleted rather than uploaded. Missing, malformed, contradictory, or
+exception-only output remains a hard failure without diagnostic acceptance,
+and no success provenance or schema handoff is produced. Because Kubernetes
+may expose a terminated container before the Job and Pod phase fields
+converge, the wrapper waits through a short bounded status window before
+applying those strict terminal checks; a transient `Running` phase alone must
+not discard an otherwise valid blocker report. Once observed, that failure is
+latched so a contradictory later success cannot authorize readiness. Status
+requests are independently bounded, and diagnostic acceptance requires the
+cleanup CLI's exact intentional exit code with no signal or active-deadline
+failure. Completion and failure authority comes from terminal Kubernetes Job
+conditions rather than intermediate counters. Once failure is latched, only
+the short convergence deadline remains active, and bounded best-effort Job
+deletion cannot prevent the sanitized report from being persisted. A failed
+or timed-out log read is never interpreted as evidence; any partial bytes are
+discarded before sanitization. Transient status and complete-log transport
+failures are retried only within the active execution or terminal deadline;
+persistent failures still stop the phase without success-shaped evidence.
+
 The immediate pre-deploy rollback baseline captured former production source
 `e7ca18a52696b50d27c5d7a18ed00eeeeaa18423` during deployment
 `33443908124`; its original OCI build is `33369011703` and deployment is
