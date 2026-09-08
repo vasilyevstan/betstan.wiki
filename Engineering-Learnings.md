@@ -21,6 +21,16 @@ At-least-once messaging means duplicates and reordering are normal conditions,
 not edge cases. Stable request IDs, placement attempts, versions, sequences,
 terminal ledgers, and parked updates make replay safe.
 
+### Treat broker backpressure as a consistency boundary
+
+One service replica can still process many unacknowledged messages
+concurrently. When a consumer updates one aggregate through bounded
+compare-and-swap retries, its prefetch limit and rollout strategy must preserve
+that write-concurrency bound. Tests should hold one consumed message open and
+prove the next message does not enter the handler until acknowledgement.
+Rejected async handlers also need an explicit shutdown path so redelivery does
+not depend on a runtime default.
+
 ### Keep projections separate from authority
 
 Fast browser projections and SSE streams improve responsiveness, but they do
@@ -132,6 +142,24 @@ dependencies.
 If downstream provenance accepts only attempt one, a failed run is terminal
 evidence. Fix the cause and create a new exact candidate rather than rerunning
 the failed authority.
+
+### Prove prerequisites before spending one-use authority
+
+A protected operation should bind every prerequisite to explicit, hash-covered
+run, source, artifact, and lineage evidence, then revalidate that evidence at
+each trust boundary before authority or mutation. Package validation must name
+the exact build run it inspected, and bounded artifact contents must be
+validated rather than trusted by name. Repository-wide blocker evaluation and
+authority creation remain serialized so concurrent requests cannot both claim
+an apparently empty authority set.
+If a previously dispatched but unissued run loses a prerequisite, match its
+exact request and keep the operation serialized until bounded, reviewed
+recovery proves that exact run and source identity safe to retire. Recovery
+must preserve one-use authority evidence, treat ambiguity or partial execution
+as a blocker, and never create dispatch, approval, or mutation authority.
+Active mutating work remains a fence. Provider-boundary revalidation preserves
+the exact source, runtime mode, protected approval, and provenance before any
+mutation.
 
 ## Release and operations
 

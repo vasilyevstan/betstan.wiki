@@ -156,6 +156,15 @@ retroactively turning a rerun into the original trusted build.
 Before deployment, the release chain verifies:
 
 - current infrastructure provenance and capacity;
+- explicit, hash-covered upstream run and artifact identities before one-use
+  authority, immediately before approval, and before workflow cloud access;
+- the protected job's injected runtime mode still equals the dispatch-bound
+  mode, with current-`master` checks before and after upstream validation;
+- complete paginated artifact inventories, current first-attempt identity, and
+  chronological GHCR build -> package validation -> k3s capacity lineage;
+- exact bounded artifact contents, including package-validation evidence naming
+  the exact build run it inspected and capacity evidence naming its candidate
+  and upstream runs;
 - current `master` identity;
 - image digest availability;
 - migration and schema compatibility;
@@ -163,7 +172,22 @@ Before deployment, the release chain verifies:
 - required backfills and indexes;
 - public-write fencing and writer quiescence when data mutation requires it;
 - a matching pre-mutation rollback baseline;
+- fixed-target data operators whose journal binds the exact preimage, target,
+  source SHA, apply state, verification state, and rollback state;
 - absence of competing production operations.
+
+If an already-dispatched but unissued operation loses a prerequisite, its
+exact request and run remain serialized until bounded, reviewed recovery proves
+the exact source identity safe to retire. Ambiguity, partial execution, or
+provenance drift remains a blocker. Recovery preserves one-use authority
+evidence and cannot grant new dispatch, approval, or mutation authority or
+bypass protected approval.
+
+Repository-global exclusivity prevents incomplete evidence from being silently
+replaced while active production work remains fenced. Before provider mutation,
+the active job revalidates the exact source, runtime mode, upstream provenance,
+approval authority, and exclusivity. Any failure stops before mutation without
+weakening the protected evidence.
 
 The final data phase hands its lock and maintenance state directly to the
 matching deployment. That prevents an application rollout from racing a
