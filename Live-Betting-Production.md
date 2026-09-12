@@ -279,41 +279,76 @@ selection, label, and price. A Correct Score selection ID is retained only when
 the repaired board keeps the same label; replacement outcomes receive stable
 new IDs so an old draft cannot be visually reinterpreted as a different score.
 
-A one-time fixed event reschedule is part of the protected live-data rollout.
-It is not exposed as an HTTP endpoint and accepts no caller-selected identity
-or kickoff. The reviewed operation moves only Backoffice record
-`6a623af592af5a95b1d0bb7a` / event
-`6a623af592af5a95b1d0bb79` from
-`2026-07-23T16:31:57.215Z` to `2026-09-11T08:05:00.000Z`. It preserves the
-fixture's name, teams, `NO_RESULT` status, and `OFFLINE` visibility.
+A one-time fixed event provisioning correction is part of the protected
+live-data rollout. It uses the existing operator, is not exposed as an HTTP
+endpoint, accepts no caller-selected identity or kickoff, and ships through
+the normal release path rather than any bypass. It is not a generic scheduler
+or configuration feature, and it never reschedules a fixture in place.
 
-Before mutation, the operator proves the exact Backoffice identity and old
-kickoff, rejects duplicate projections, pending publication, live state,
-Gamemaster archives or cleanup tombstones, Moderation mirrors, and every
-known betting, settlement, retry, pending-update, or Slip dependency. Existing
-safe Event products are preserved. Missing Event and Gamemaster projections
-are rebuilt with deterministic IDs, coherent 1X2 and Correct Score pricing,
-and a deterministic live seed. Apply starts no later than twenty minutes
-before kickoff and runs only while writers are quiesced and the shared
-database operation lock is held.
+The original July fixture, public Event ID `6a623af592af5a95b1d0bb79` at
+`2026-07-23T16:31:57.215Z`, remains the exact read-only template prerequisite.
+The operator performs one bounded check that its reviewed offline Backoffice
+record still matches, but does not mutate it or traverse its historical Slip,
+Bet, Moderation, or Resulting rows. The earlier protected dry run found
+dependencies and changed zero records, so the July fixture and its history
+remain untouched.
+
+The September 11 fixed fixture, public Event ID
+`42643b4c173d1c7b8eeed765` at `2026-09-11T08:05:00.000Z`, was applied
+offline. Its activation request was superseded before authority or dispatch
+when protected `master` advanced. It was never activated, remains offline and
+untouched, and requires no cleanup.
+
+The September 12 fixed fixture, public Event ID
+`eb4608ac531f5d9578113167` at `2026-09-12T08:05:00.000Z`, was applied
+offline. It was not activated before its window elapsed, remains offline and
+untouched, and requires no cleanup.
+
+The current pending correction fixes the September 13 acceptance target to
+public Event ID `0fd6a3633bf1fcf09d95c17d`, with kickoff
+`2026-09-13T08:05:00.000Z`. It has not been applied, deployed, or activated.
+Its initial apply must begin strictly before `2026-09-13T07:45:00.000Z`, the
+existing twenty-minute lead boundary; starting at exactly that time is
+rejected.
+
+The September 13 target records use a new fixed identity set and are built
+from reviewed constants rather than cloned from mutable production state.
+They retain the reviewed fixture name and teams, `NO_RESULT` status, `OFFLINE`
+visibility, and deterministic 1X2 and Correct Score products. The non-public
+identities and deterministic live input remain private. Creation-request and
+publication-pending fields are absent rather than set.
+
+Before writing, the operator reads only the exact July template prerequisite
+and checks only September 13 target collisions and dependencies. September 11
+and September 12 are neither read nor mutated. An existing September 13
+target, archive or cleanup tombstone, live mirror, or known betting,
+settlement, retry, pending-update, or Slip reference blocks the run. Apply runs
+only while writers are quiesced and the shared database operation lock is
+held.
 
 The operator writes a fixed-ID journal before target writes. That journal
-stores canonical Extended JSON and SHA-256 digests for both the exact preimage
-and deterministic target. Apply uses compare-and-set writes in Event,
-Gamemaster, then Backoffice order; a prepared partial operation can resume
-only from snapshot-or-target states and only for the source SHA that prepared
-it. Verification for that source remains exact. After the journal is applied,
-a later release SHA receives a completed one-time result so natural match
-progression does not block unrelated releases.
+stores canonical Extended JSON and SHA-256 digests for both the recorded
+preimage — three absent targets — and the deterministic target. Apply uses
+compare-and-set writes in Event, Gamemaster, then Backoffice order; a prepared
+partial operation can resume only from snapshot-or-target states and only for
+the source SHA that prepared it. Verification for that source remains exact.
+After the journal is applied, a later release SHA receives a completed
+one-time result so natural match progression does not block unrelated
+releases.
 
-Rollback remains available before new dependencies or live state appear. It
-restores Backoffice, Gamemaster, then Event from the exact journal snapshot,
-or deletes projections that were absent in the preimage, and records a
-terminal rolled-back state. The protected pre-mutation database baseline is
-also retained by the normal release chain. The former automatic destructive
-fixture cleanup is no longer invoked by the rollout, and the retained
-historical utility is bound to the exact original kickoff, so the rescheduled
-event cannot satisfy its deletion identity guard later.
+Apply creates only the journal-bound September 13 targets. Rollback runs in the
+inverse Backoffice, Gamemaster, then Event order, removes only those exact
+targets, and records a terminal rolled-back state. Because the preimage is
+empty, rollback never deletes or restores a historical record and performs no
+July, September 11, or September 12 cleanup. It resumes safely when a prior
+rollback attempt already removed one or more exact targets. Otherwise it is
+available only while each document still matches either the journal target or
+its absent preimage and no new live, visibility, betting, or dependency state
+has appeared; any unknown state fails closed instead of proceeding. The
+protected pre-mutation database baseline is still retained by the normal
+release chain. The historical destructive fixture cleanup remains uninvoked
+by the rollout and stays bound to the original July fixture identity and
+kickoff, so it cannot match any September event.
 
 A blocked reschedule remains a failed data phase even though the operator CLI
 emits a structured report before exiting nonzero. The rollout wrapper accepts
@@ -340,10 +375,14 @@ discarded before sanitization. Transient status and complete-log transport
 failures are retried only within the active execution or terminal deadline;
 persistent failures still stop the phase without success-shaped evidence.
 
-New rollout artifacts use `live-betting-v2` evidence with
-`event_reschedule_complete`. The verifier still accepts exact historical
-`live-betting-v1` cleanup evidence so retained rollback and resume artifacts
-remain usable.
+New September 13 rollout and evidence artifacts use `live-betting-v4` with
+`event_reschedule_complete`. Compatibility is exact rather than
+schema-label-only: the verifier continues to accept the original July
+`live-betting-v1` cleanup evidence, the September 11 `live-betting-v2`
+reschedule evidence, and the September 12 `live-betting-v3` reschedule
+evidence. All historical generations remain verifiable, and their identities
+and meanings cannot be substituted or cross-labelled across evidence
+versions.
 
 The immediate pre-deploy rollback baseline captured former production source
 `e7ca18a52696b50d27c5d7a18ed00eeeeaa18423` during deployment
