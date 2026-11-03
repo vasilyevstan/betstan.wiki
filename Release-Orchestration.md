@@ -9,17 +9,66 @@ and artifact identity.
 Production is never updated directly from a developer worktree, a mutable
 image tag, a stale branch name, or an unverified workflow rerun.
 
+## Delivery redesign: compatibility stage
+
+The delivery redesign is implemented only in part. Consolidated repository
+policy uses accountable ownership, proportionate verification, conditional
+specialists, and reuse of applicable evidence. Current executable checks,
+trusted workflow identities, protected `dev`-to-`master` ancestry, and
+origin-bound approval remain authoritative until their replacements are
+proven and activated. Editing policy does not reload a running session.
+
+The local publisher correction changes receipt IO accounting, not receipt
+identity, expiry, or consumed authority. The inactive coverage-review path is
+being retired with temporary legacy readers retained. A candidate-only
+three-job shadow workflow now stages trusted source capture, unprivileged
+exact-merge source-policy checks, and an isolated native-signed aggregate.
+It is not an active producer or authoritative publisher integration; governed
+protected execution and real BetStan attestation remain pending.
+[[Quality Gates]] owns these implementation details and remaining proof
+requirements.
+
+The compatibility landing is prepared locally: `production-build.yml` is
+byte-identical to the trusted-master workflow. The lean workflow remains in
+existing `dev` and repository history. The full trusted workflow remains the
+temporary authority while the shadow replacement is proven. This preparation is not a
+landed change, an executed bootstrap, or activation of the replacement.
+Existing head/merge-snapshot statuses and first-attempt rules remain required.
+No proposed snapshot proof may replace them before protected enforcement is
+accepted. Rollback must retain readers for all emitted evidence and preserve
+spent receipts; use a reviewed forward correction when an older controller
+cannot interpret that state. Never enable competing writers or release a
+physical hold on the strength of a timeout.
+
+This implementation stage does not establish service or live-betting health,
+resume paused recovery, or claim code promotion, production dispatch, or
+cutover. Runtime claims require separate observed evidence. Public wiki
+publication also waits for accepted merged source.
+
 ## Branch flow
 
 1. Create a focused feature, fix, operations, or documentation branch.
 2. Open a pull request to `dev`.
 3. Pass the exact-head and merge-snapshot quality gates.
-4. Merge the focused change into `dev`.
+4. Merge the focused change into `dev`, preserving ancestry.
 5. Promote an up-to-date `dev` to `master` through a separate pull request.
-6. Synchronize the resulting `master` ancestry back into `dev`.
+6. Preserve ancestry during promotion as well. Reconcile protected branches
+   only when ancestry requires it; do not create content-identical
+   synchronization PRs as a ritual. Validate the exact resulting snapshot.
 
 Direct pushes to `dev` or `master` are not part of the supported flow. Only
 `dev` may be promoted to `master`.
+
+### Protected-workflow bootstrap
+
+Protected quality-workflow changes must remain consumable by the currently
+trusted publisher. Compatible control can land while preserving trusted
+workflow bytes; changing that protected identity still needs its existing
+exact authorization and normal protected promotion. Source integration and
+promotion retain separate one-use receipt contexts. A consumed receipt remains
+consumed, and source edits cannot reset its identity or expiry. See
+[[Quality Gates]] for the compatibility boundary, not a bootstrap execution
+procedure.
 
 ### Concurrent feature delivery
 
@@ -63,7 +112,7 @@ flowchart LR
     Wiki --> Candidate
     Candidate --> DevPR["PR to dev"]
     DevPR --> Snapshot["Authorized orchestrator<br/>immutable candidate"]
-    Snapshot --> DevChecks["Applicable exact-head reviews,<br/>formal critic, tests, final validation + CI"]
+    Snapshot --> DevChecks["Proportionate verification<br/>and required exact-source CI"]
     DevChecks --> Dev["dev"]
     Dev --> Promote["dev to master PR"]
     Promote --> MergeChecks["Exact head and<br/>merge-snapshot checks"]
@@ -76,7 +125,6 @@ flowchart LR
     Dark --> Activate["Bounded activation"]
     Activate --> Accept["Production acceptance"]
     Accept --> Commit["Permanent enablement"]
-    Master --> Sync["Synchronize ancestry<br/>back to dev"]
 ```
 
 Documentation-only changes use the same reviewed branch and promotion model.
@@ -102,7 +150,7 @@ Each PR also has public-safe GitHub labels for traceability:
 - `session:<slug>` identifies the bounded development session;
 - `feature:<slug>` groups the durable product or engineering feature.
 
-The same pair follows implementation, promotion, and ancestry-sync PRs. A
+The same pair follows implementation, promotion, and required reconciliation PRs. A
 shared promotion can carry several pairs when it aggregates work from multiple
 sessions. These labels are informational only: they do not satisfy or change
 checks, approvals, merge policy, release authority, deployment, activation, or
@@ -110,11 +158,18 @@ rollback. Internal session identifiers, local paths, user identities,
 credentials, private runtime references, and production identifiers are never
 used as public labels.
 
-Metadata is part of the reviewed evidence. It is completed before the release
-critical path rather than repeatedly edited while production work is active.
-Title/body edits can start validation. Avoid metadata changes while the
-publisher evaluates its snapshot, during a data-to-deploy handoff, or inside
-a production-exclusivity window.
+Plain-language wording and description presentation help contributors, but
+are not source-quality or approval authority. Missing actual rationale,
+source, compatibility, approval, or validation evidence still blocks its
+dependent action. Legacy merge helpers continue to enforce their existing
+presentation checks until a tested replacement is activated.
+
+With the temporary full `production-build` workflow, PR title/body edits can
+trigger that workflow's full validation through `edited`. Avoiding that source
+rerun is behavior of the lean variant retained in `dev` and repository history,
+not the compatible baseline. The trusted publisher's metadata refresh may
+reuse existing exact head/base evidence but still cannot create or recover a
+source-quality transition.
 
 Context-label setup reads the PR's labels first. If both informational context
 labels are already present, it performs no GitHub mutation. Otherwise it
@@ -124,33 +179,24 @@ strict-failure behavior. This prevents avoidable metadata churn; it does not
 change managed-label authority or replace the fresh-transition recovery
 described in [[Quality Gates]].
 
-## Quality chain
+## Verification responsibilities
 
-The universal quality gates are:
+[[Quality Gates]] defines proportionate verification and independent
+verification of changed trust/state boundaries. [[Agents]] explains optional
+capabilities, evidence reuse, and direct transfers to the accountable owner.
+These responsibilities do not require a conveyor, model quorum, recursive
+review, mandatory UX handoff, or process-simplification round.
 
-1. architect;
-2. three-model simplifier synthesis;
-3. registered implementation owner;
-4. validation critic;
-5. test engineer;
-6. final validator.
+Every change records documentation impact; relevant canonical pages join the
+complete candidate before source acceptance. User-facing changes retain
+consistency evidence. The owner may request specialist or coordination help
+for a concrete gap rather than a missing role token.
 
-The conductor spans the chain but is not a quality gate.
-`betstan-ux-ui-expert` is mandatory for every user-facing visual or
-interaction change. Other specialists join when their explicit trigger
-applies.
-
-Every change records documentation impact. The public-wiki editor is a
-supporting unit when public impact is plausible or ambiguous, not a universal
-quality gate.
-
-The consolidated design review, single candidate assembly owner, supporting
-test evidence, and direct handoffs follow [[Agents]]. They do not add another
-release or documentation gate. Source acceptance remains separate from
-runtime authorization and the selected procedure's operational checks.
-
-No agent may approve its own implementation, and no agent verdict replaces
-GitHub branch protection or protected-environment approval.
+Source acceptance remains separate from runtime authorization and the selected
+procedure's operational checks. The author cannot supply their own independent
+verification, and no verdict replaces branch protection, exact-SHA validation,
+origin/ownership checks, protected approval, physical single-writer locks and
+fences, data integrity, compatible rollback/recovery, or observed health.
 
 ## Approval model
 
@@ -158,10 +204,10 @@ Approval is classified by origin:
 
 - Copilot CLI-created and CLI-owned pull requests and protected operations,
   including downstream workflows whose ownership is proven by the canonical
-  policy, may use the bounded no-personal-prompt path after every technical,
+  policy, progress through the bounded no-personal-prompt path after every technical,
   lineage, review, and exclusivity check passes;
 - a human-originated pull request or protected operation remains personally
-  approved;
+  approved for the exact current source and applicable effects;
 - neither path can skip required tests, exact-SHA provenance, environment
   controls, genuine wait timers, first-attempt provenance, serialization,
   locks/fences, rollback readiness, or post-deployment validation.
@@ -257,6 +303,22 @@ and binding checks are unchanged; successful byte reads remain silent.
 These are transport retries, not protected-workflow reruns or
 reuse of consumed authority, and do not establish that an unclassified failure
 would recover.
+
+**Upstream JSON read batches.** Native batched `gh api` reads retry only
+classifier-positive, unambiguous HTTP 500/502/503/504 or the classifier's exact
+transient timeout/reset signatures, with at most three actual executions per
+original index. A `None` outcome was never started, consumes no attempt, and is
+resubmitted only when that wave also had an eligible retryable failure; every
+non-`None` outcome is strictly decoded and every success is parsed immediately.
+Later `native_window` waves contain only eligible failed and never-started
+indices in original order, sleep the largest due per-index backoff of one or two
+seconds, retry a paginated read as its whole original command, and discard failed
+stdout. The unchanged four-child window and global native budget apply to every
+execution, with `timeout=None` and no new diagnostics. Hard, ambiguous, content,
+or evidence failures stop the batch through existing errors; singleton, proof,
+artifact-download, and mutation reads do not gain these retries. After promotion,
+collect a fresh proof bundle for the promoted source rather than reusing earlier
+observations.
 
 Failed-deploy native-input validation uses the exact attempt-one run-log archive
 as its single primary byte source instead of a direct job-log request. Native
@@ -596,7 +658,7 @@ zero external activity. `oci-failed-continue-held-handoff-clean-reader-v1`
 covers the later first-attempt preflight validation failure, before provider
 access or domain mutation.
 `oci-failed-continue-held-handoff-pre-cas-no-domain-mutation-v1` authenticates
-run `39229920454` as an executed first attempt that completed read-only
+one fixed reviewed run as an executed first attempt that completed read-only
 provider/runtime checks and rollback capture, then failed before lock
 compare-and-swap or domain mutation.
 
@@ -656,11 +718,12 @@ historical subject and, when the current reader differs, separately of that
 reader before native evidence collection. The later run remains the physical
 owner; its historical predecessor is not restored as owner.
 
-Run `39229920454` is immutable executed history and has no generic fallback: it
-must not be deleted, excluded, or treated as zero execution, and it is not
-eligible for zero-execution retirement. Forward recovery still requires a
-fresh first-attempt continuation from clean exact current `master`, with every
-physical-state, lease, fence, compare-and-swap, and timing check unchanged.
+That fixed reviewed run is immutable executed history and has no generic
+fallback: it must not be deleted, excluded, or treated as zero execution, and
+it is not eligible for zero-execution retirement. Forward recovery still
+requires a fresh first-attempt continuation from clean exact current `master`,
+with every physical-state, lease, fence, compare-and-swap, and timing check
+unchanged.
 There is no new proof carrier or serialized field, and authority, schemas,
 operation inputs, workflow, dispatcher, timing, retention, locks, fences, and
 mutation behavior are unchanged. This is forward-only reader/profile behavior.
@@ -697,9 +760,15 @@ or an unfinished successor still scans full current history and authenticates
 consumed-owner authority. Missing records never prove
 absence; incomplete inventories, unresolved authority or dispatch, reruns and
 unexplained history block admission. Current receiver absence and production
-exclusivity must be freshly established at dispatch, materialization, all three
-approval revalidations and immediately before physical transfer; only the exact
-authenticated owned successor may be excluded.
+exclusivity must be freshly established at dispatch, materialization, the
+route-specific approval proof and immediately before physical transfer; only
+the exact authenticated owned successor may be excluded. Observation uses one
+fixed `approval-1` proof before `ELIGIBLE` or `WAIT`. An initially actionable
+automatic approval instead uses one fixed `approval-3` proof after its durable
+claim and before final mutable checks and POST. Physical transfer reuses the
+initial same-job authenticated history result while refreshing mutable
+control, runtime and CAS evidence; it performs no second historical provider
+read.
 
 Validation may reuse verified immutable artifact ZIP, exact source and bounded
 raw Git commit-object bytes, never admission or ancestry verdicts or mutable
@@ -718,11 +787,15 @@ marker; a branch that qualifies for held-history reuse must also have the full s
 bundle. Because both paths include the validator digest, a changed validator rejects
 before any binding API read. Native GitHub Actions validation remains an independent
 full live collection.
-Current source,
-workflow/policy identity and state, run status/attempt, complete artifact
-inventory, ownership and expiry, authority state, pending gates, exclusivity
-and receiver absence remain fresh at every authority boundary. After serial
-input checks, binding coordinators remain `min(4, original_binding_count)`.
+Current source and workflow/policy identity and state, authority state,
+pending gates, exclusivity, receiver/runtime snapshots and CAS evidence are
+refreshed at their mutation-relevant boundaries. Provider run status/attempt,
+complete artifact inventory, ownership and expiry are freshly validated at
+dispatch, materialization and the route-specific approval proof.
+Physical transfer reuses that initial same-job authenticated history result
+while refreshing mutable control, exclusivity, receiver/runtime and CAS
+evidence immediately before mutation. After serial input checks, binding
+coordinators remain `min(4, original_binding_count)`.
 Each authentic native `gh` read window allows at most four children under one
 shared `min(16, 4 * original_binding_count)` budget across JSON, paginated and
 binary reads, including every retry attempt. Existing independent workflow-history
@@ -748,13 +821,17 @@ cleanup or atomic late-entry-safe retirement and exactly-once release.
 Main-thread interruption requests cancellation before pool joins; all native
 children are drained and reaped, with permits restored before exit. All binding
 results join before complete-map chronology, dependency checks or acceptance.
-The three approval revalidations remain sequential fresh processes. At each one,
-the validator freshly enumerates complete protected-workflow history, brackets
-the replay with workflow identity/state observations, recomputes raw ancestry,
-and validates any row first visible at or after the inclusive bundle watermark
-from live responses. The first complete prefix and inclusive watermark are immutable:
-later rows are never appended or reused and therefore remain live at materialization
-and every approval. Local dispatch may seal this non-authorizing prefix after exact
+Each approval route has one fresh proof process. Observation runs fixed
+`approval-1` before `ELIGIBLE` or `WAIT`; an initially actionable automatic
+approval skips that observation proof and fixed `approval-2`, persists its
+exact claim, then runs fixed `approval-3` before final mutable checks and POST.
+At that route-specific proof, the validator freshly enumerates complete
+protected-workflow history, brackets the replay with workflow identity/state
+observations, recomputes raw ancestry, and validates any row first visible at
+or after the inclusive bundle watermark from live responses. The first
+complete prefix and inclusive watermark are immutable: later rows are never
+appended or reused and therefore remain live at materialization and the
+route-specific approval proof. Local dispatch may seal this non-authorizing prefix after exact
 producer identity while the producer is still nonterminal, before returning the
 ordinary readiness rejection. A kernel-backed per-request collector lock prevents
 duplicate local processes from repeating the cold scan and releases automatically
@@ -891,7 +968,7 @@ existing artifact, authority or lease is converted or extended.
 | Packaging | 120 | 120 | 300 |
 | Admission | 180 | 600 | 1,500 |
 | Queue/materialization allowance | 120 | 120 | 300 |
-| Approval, including three fresh validations | 240 | 1,200 | 2,400 |
+| Approval, including one route-specific fresh validation | 240 | 1,200 | 2,400 |
 | Independent native validation | 180 | 480 | 1,200 |
 | Startup/snapshot | 240 | 360 | 600 |
 | Verification through actual receiver renewal | 120 | 120 | 300 |
@@ -908,8 +985,8 @@ deployment durations remain 14,400 and 10,800 seconds respectively. Only after
 all validations pass does the receiver renew the exact transferred lock to the
 existing 10,800-second deployment lease.
 
-At dispatch, materialization, each of the three approval revalidations and
-native receiving boundaries, remaining time
+At dispatch, materialization, the route-specific approval proof and native
+receiving boundaries, remaining time
 must be strictly greater than the unfinished-path bound plus that reserve.
 The bound shrinks only as this fresh receiving path advances; it is not an
 admission deadline for the expired producer used as retained evidence.
@@ -933,12 +1010,12 @@ and strictly more than 600 seconds of reserve using full clock precision.
 
 Packaging and whole-run success, admission, queue/materialization, approval,
 native validation/startup/snapshot, and actual receiver verification and
-exact-owner renewal are included. All seven full native validations remain:
-two dispatch-admission checks, one materialization check, three sequential
-approval revalidations and one independent receiver validation, plus two direct
-timing prefixes. Complete positive-cost, source-bound pre-arm qualification must
-also cover shell, control, POST and provider costs before the new continuation
-is armed. No cache or proof elision substitutes for those checks.
+exact-owner renewal are included. All five full native validations remain: two
+dispatch-admission checks, one materialization check, one route-specific
+approval proof and one independent receiver validation, plus two direct timing
+prefixes. Complete positive-cost, source-bound pre-arm qualification must also
+cover shell, control, POST and provider costs before the new continuation is
+armed. No caller cache or proof elision substitutes for those checks.
 Renewal has no acquire fallback, and its acknowledgement and live lock must
 confirm the exact owner, source, generation
 and operation duration before acceptance. Configured ceilings, fixtures or a
@@ -1111,10 +1188,21 @@ transition never names, excludes, cancels, or deletes historical runs, and it
 does not weaken the default rule that active work on either workflow blocks.
 A prepared intent may be discarded only while its own workflow remains
 disabled; after the dispatch boundary, exact capture recovery is required, and
-issued or consumed authority remains one-use. If the exact bound run is
-subsequently validated as terminal and jobless and its authority is retired, a
-fresh preparation may create a new generation for the same request. For only
-these two workflows,
+issued or consumed authority remains one-use. Newly created prepared intents
+have an exact 1,800-second half-open lifetime: creation is included, while
+equality with expiry fails. Current v2 readers accept only exact 900-second
+historical seals and exact 1,800-second new seals. A historical 900-second
+cutoff is never renewed, extended, or reinterpreted under the longer lifetime.
+An expired, otherwise untouched preparation may be discarded only through the
+canonical disabled-state discard before the provider boundary; expiry grants
+no dispatch authority. Once a 1,800-second generation is dispatching, bound,
+or spent, rollback must retain exact 900- and 1,800-second reader compatibility
+and keep current-reader helper pins separate from frozen historical helper
+pins, or use a reviewed forward correction.
+
+If the exact bound run is subsequently validated as terminal and jobless and
+its authority is retired, a fresh preparation may create a new generation for
+the same request. For only these two workflows,
 `copilot-cli-dispatch-stan.sh <request-file> --retire-zero-execution` derives
 that run ID from the exact bound preparation and cannot select another run. It
 may retire consumed authority only when the retained same-run approval is
@@ -1531,6 +1619,85 @@ and every pre-mutation check remain fail-closed.
 A generation that failed its own deployment is never an accepted rollback
 baseline.
 
+### Exceptional held-baseline incident restoration
+
+BetStan has one exceptional restoration route for a production incident that
+is already in an authenticated held state. It applies only to the specific
+baseline and expired active lock owner described by finite evidence checked
+into the reviewed source. Callers cannot supply a different manifest, evidence
+digest, historical run, baseline, or target. Evidence collection is fixed and
+bounded; the route does not search recent runs, traverse open-ended history, or
+discover a substitute recovery target.
+
+Verification precedes authority. Before dispatch authority can be issued or
+protected approval can be consumed, the verifier authenticates the fixed
+manifest, complete evidence set, source ancestry, unchanged application-image
+inputs, baseline semantics, infrastructure checkpoint, and held-lock preimage.
+It also proves current production exclusivity. The workflow repeats the
+verification at its protected boundary. Missing, expired, incomplete,
+ambiguous, or changed evidence fails closed. Lock expiry by itself grants no
+authority.
+
+The restoration preserves these ordering rules:
+
+1. The complete expired active-lock preimage, active mutation fence, quiesced
+   writers, and authenticated baseline images must all agree.
+2. One resource-versioned compare-and-swap replaces the expired owner
+   **active-to-active** and advances the fencing generation. There is no
+   intermediate released state and no fallback to generic acquisition,
+   force-release, blind retry, or lease renewal.
+3. While the public mutation fence remains active, the operation reconciles
+   writers and restores the authenticated images and replica counts for the
+   complete service baseline. It performs no backfill, index, fixture, or
+   other domain-data mutation.
+4. The exact incident lock is released before the mutation fence is released.
+   Reversing that order is not an accepted recovery.
+5. After unfencing, the complete dark-readiness contract must pass against the
+   restored baseline, including exact workloads and images, APIs and SSE,
+   queues and consumers, shared storage topology, and public, redirect, and
+   diagnostic routing. Automatic live kickoffs remain disabled during this
+   validation. The resulting evidence is checksummed and explicitly
+   non-deployable. The deployment image reference must still match exactly;
+   a ready pod's complete runtime image ID may resolve to either its
+   authenticated image-reference digest or authenticated platform-child
+   digest. Malformed identifiers and any other digest drift fail closed.
+
+Continuation is state-based rather than a replay. A resource-versioned journal
+records the authenticated active and released lock postimages, fence state,
+readiness, evidence sealing, and publication. Only a protected first-attempt
+successor bound to the exact terminal failed or cancelled predecessor may
+continue; rerunning the predecessor is not continuation authority. If the
+active-to-active replacement completed before its journal write, a successor
+may adopt only the exact live postimage while the fence is still active. If a
+later transition completed, continuation resumes from that authenticated
+phase instead of repeating takeover, restoration, lock release, or
+publication. Any identity, generation, fence, baseline, or journal drift
+blocks.
+
+While the incident lock is still active, failure handling re-quiesces writers
+and retains the mutation fence before returning control. Every generation also
+binds the exact temporary-access cleanup obligation it created. A successor
+inherits a bounded authority lineage, reconciles those named obligations
+before opening current access, and preserves unrelated resources. An
+unconfirmed cleanup remains an obligation for the next protected generation;
+a continuation that encounters published state must confirm that all
+journaled access is absent before completing. The lineage has a fixed finite
+bound and never becomes open-ended resource discovery.
+
+This route restores a historical runtime baseline; it does not build or deploy
+a new application generation, activate live betting, perform ordinary
+rollback, or replace the normal exact-SHA release chain. Normal data,
+deployment, activation, and rollback paths explicitly exclude incident mode
+and retain their existing contracts. New application changes still require
+the ordinary reviewed build, checkpoint, data, deployment, activation, and
+acceptance sequence after restoration.
+
+Rollback planning must preserve the ability to authenticate any emitted
+incident journal and cleanup lineage. A source revert cannot erase,
+reinterpret, or turn that one-use recovery state into ordinary lock authority;
+when compatible interpretation cannot be retained, leave the safety boundary
+in place and use a reviewed forward correction.
+
 ## Stall and incident handling
 
 The conductor monitors the real blocking object: agent result, process,
@@ -1589,22 +1756,21 @@ Routine routing, acknowledgements, timers, and obvious scope corrections stay
 with the conductor. Advisory drift or delay blocks only affected dependants;
 it cannot freeze independently authorized eligible approval, safe completion,
 or incident recovery. Required technical proof still gates its operation.
-Use the bounded checkpoints and original correction budgets in [[Agents]],
+Use the bounded checkpoints and scoped correction ownership in [[Agents]],
 not a new review round for every status change. Preserve compatibility and
 spent authority evidence through any reviewed correction or rollback.
 
 ## Documentation impact and public-wiki support
 
-Every change records a documentation-impact assessment. Register the
-public-wiki editor when impact is plausible or ambiguous. A clearly no-impact
-change instead records the inspected exact-diff paths and its justification.
+Every change records a documentation-impact assessment. The accountable owner
+may assess it directly and request public-wiki expertise when needed. A
+clearly no-impact change records the inspected exact-diff paths and its justification.
 Product behavior, architecture, contracts, data lifecycle, security,
 infrastructure, quality gates, release behavior, UI/UX, and agent-role changes
 update their canonical `docs/wiki/` pages in the same pull request before
-formal critic review of the immutable candidate and final validation. The
-editor returns its owned pages and evidence to the implementation owner
-assembling the candidate; the authorized orchestrator creates its immutable
-snapshot.
+source acceptance and applicable independent verification. The editor returns its
+owned pages and evidence to the implementation owner assembling the candidate;
+the authorized orchestrator creates its immutable snapshot.
 
 After the exact protected commit merges, the authorized orchestrator, not the
 public-wiki editor, publishes changed canonical pages to the GitHub wiki.
@@ -1628,5 +1794,6 @@ procedures remain outside the public wiki.
 - [[Quality Gates]]
 - [[Agents]]
 - [[Infrastructure]]
+- [[Live Betting Production]]
 - [[Security]]
 - [[Engineering Learnings]]
