@@ -368,6 +368,12 @@ authority; locks, fences, lease budgets and protected gates remain in force.
 Manual deployment remains supported. Activation, rollback and other deployment
 consumers qualify native receivers against their original parent and consumed
 inputs, including historical deployments after protected source advances.
+Chained receivers require the deployment workflow to stay active at every
+timing boundary; dispatched receivers keep the disabled-after-dispatch rule.
+With ungated environments a dispatched run may already be in progress or
+finished before materialization: in-progress exact runs are issued, and an
+executed terminal run settles as spent (`issued`) rather than leaving a global
+`claimed` fence, including across a later master under its recorded control.
 
 **Aggregated read-only preflight.** Failed-deploy resumes collect independent
 baseline, fence, runtime-image and inherited-lock failures before producing
@@ -623,7 +629,8 @@ through complete upstream validation, and verifies the physical runtime before t
 Failed deployment recovery is classified exactly. Provenance verification uses
 step-local default workflow authentication without expanded permissions. The
 existing retained-hold profile also admits a narrowly proven pre-runtime
-provenance failure with no deployment recovery artifact. Complete authenticated
+provenance failure, or an exact-SHA admission failure of an ungated chained
+receiver with all later steps skipped, with no deployment recovery artifact. Complete authenticated
 native run/step, trusted workflow-blob, and dispatch evidence must bind the
 original successful v6 handoff, build, infrastructure, checkpoint, and original
 before-baseline. That baseline, not candidate images, governs this case:
@@ -674,7 +681,7 @@ complete predecessor-v6, deployment, build, infrastructure, checkpoint, and
 activation tuples must resolve without substitution. Post-runtime retained-hold
 deployment recovery uses the checksum-sealed intent written before lock renewal
 plus the post-rehold failure lineage.
-For released-runtime recovery after an authenticated
+For released-runtime or repeated retained-hold recovery after an authenticated
 `live-betting-data-resume-v2` retained-hold data resume, baseline capture identity
 follows the validated original applied-data root unless full native validation
 authenticates a capture inherited from a qualified expired-handoff ancestor;
@@ -894,7 +901,8 @@ requires the exact receiver record before any binding API read; a retained prepa
 intent must match, while the canonical ordinary record-only post-bind state remains
 valid. Dispatch writes a context-only sentinel for every direct or conditional
 held-history profile before binding reads. Ordinary resume branches retain only this
-marker; a branch that qualifies for held-history reuse must also have the full sealed
+marker, including the dispatcher's own post-claim revalidation; any history
+collection after the claim still requires the sealed bundle. A branch that qualifies for held-history reuse must also have the full sealed
 bundle. Because both paths include the validator digest, a changed validator rejects
 before any binding API read. Native GitHub Actions validation remains an independent
 full live collection.
@@ -1055,12 +1063,12 @@ This does not revive or extend the old producer's lease. Artifact upload,
 dispatch and approval cannot reset the new deadline either. The separate
 10,800-second retained/deployment operation duration is not a handoff extension.
 
-The receiving deployment for a fresh continuation handoff enforces
-source-defined stage ceilings and a strictly shrinking remaining-path budget
-against that handoff's authentic native deadline. Before starting a timed
+The receiving deployment for a fresh continuation handoff budgets unfinished
+work with source-defined stage allowances against that handoff's authentic
+native deadline. Before starting a timed
 handoff, require supported whole renewal-to-renewal timing under the selected
 profile. Legacy v2/v3 retains its literal 1,200-second execution, 600-second
-reserve and 1,800-second lease, including its existing stage arithmetic.
+reserve and 1,800-second lease.
 
 The `live-betting-data-resume-v4` profile retains exactly the v3 keys and its
 original contract. Historical v2, v3 and v4 evidence is never reinterpreted,
@@ -1103,14 +1111,18 @@ The bound shrinks only as this fresh receiving path advances; it is not an
 admission deadline for the expired producer used as retained evidence.
 For v4 and v5, that bound is the unused authenticated current-phase allocation
 plus the full allowances for every future phase. Unknown or inconsistent phase
-evidence, invalid chronology, completed-stage overruns, exhausted current-phase
-allocations while work remains, and reserve equality reject. No
-approval-ordinal tail credits apply.
+evidence, invalid (negative or non-finite) chronology and reserve equality
+reject. A stage that ran past its allowance is tolerated: it only consumes
+physical lease time, an overrunning current phase counts zero unused
+allocation, and the remaining time must still exceed the unfinished-path bound
+plus reserve. Legacy actual renewal still requires whole renewal-to-renewal
+time within 1,200 seconds. A deployment chained from a legacy data run (no or
+v2 resume authority) reports the `native-final-data-1800` profile and renews
+under that same legacy 1,800/1,200 contract. No approval-ordinal tail credits apply.
 Completed admission is checked and removed when receiver creation is
 authenticated. Before native job start, elapsed pre-start time consumes the
 approval allocation while the full future queue allowance remains reserved;
-these are not one combined allocation. Completed pre-start time must also fit
-the selected profile's approval ceiling. Native validation retains its unused
+these are not one combined allocation. Native validation retains its unused
 profile allocation plus the selected startup/snapshot and renewal allocations.
 Startup progress may use only existing authenticated job observations,
 retaining the unused selected startup/snapshot allocation plus renewal; no new
