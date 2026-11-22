@@ -1559,6 +1559,22 @@ Enable prepared controls only after their applicable readiness and end-to-end
 admission evidence pass. These prerequisites do not authorize a production
 operation or relax the canonical exact-source controls.
 
+Use `oci-live-data-reconcile-risk-accounting` for this handoff; it selects
+`reconcile-risk-accounting` in the existing protected OCI data workflow.
+The exact current-master operation binds successful immutable build,
+infrastructure, disk checkpoint and dry-run evidence. It retains the same
+lock and physical maintenance through the final receiver acknowledgement,
+then restores the existing runtime and checks actual public accounting and
+event analysis while retaining the HTTP write fence. After successful proof,
+it releases and verifies the database lock before releasing that fence.
+Failed, cancelled or ambiguous handoffs retain both the lock and physical
+maintenance for explicitly authorized recovery; lease expiry is not recovery.
+Source records remain private; checksummed evidence records
+the source digest, manifest/page hashes and final acknowledgement.
+This phase emits no final-index/deployment certificate and does not deploy
+pending UI changes or modify risk rules. Unsupported open-position evidence
+fails rather than forcing readiness. Old loss-window readiness is independent.
+
 ### Existing live-betting activation
 
 `DEPLOYMENT_PROVENANCE_FILE` and `LIVE_SCHEMA_EVIDENCE_FILE` are the two
@@ -1603,6 +1619,18 @@ fence, verifies readiness and releases the lock. If restoration fails, it
 re-establishes the hold; a later dispatch for the same failed run may continue
 only after its own expired restore lock. It changes no data and does not
 activate live betting.
+
+The frozen accounting rejection in first-attempt run `45049185347` at source
+`4933dd8b98fd8ab4464c274a544693be05997a07` is a separate qualified case.
+Its exact workflow and bridge blobs, native failed/skipped step evidence and
+immutable checksummed `SOURCE_OPEN_POSITIONS_UNAVAILABLE` result prove the
+receiver was never called. No other accounting failure is qualified. The
+existing restore authenticates its unchanged baseline and expired owned lock,
+restores behind the HTTP fence, verifies baseline readiness, releases the lock
+before the fence and verifies released readiness. It preserves the source's
+snapshot evidence and does not round, repair or import financial records.
+Accounting and event analysis remain unavailable until complete source-owned
+open positions can be proven; restoring service is not accounting activation.
 
 The existing `oci-live-data-resume-activation-released` operation adds one
 disjoint, frozen pre-arm/no-account reader qualification. It binds the complete
