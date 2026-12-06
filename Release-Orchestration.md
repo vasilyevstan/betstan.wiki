@@ -795,6 +795,16 @@ actual successful held owner, separately from the original applied-data and
 failed-deployment rollback root. Original root inputs and historical request
 hashes retain their meanings; the successor uses corrected current-master
 authority. Eligible CLI-owned gates retain existing automatic approval.
+When the environment has no reviewer gate, the dispatcher proves held-handoff
+ownership before dispatch from the exact CLI dispatch record, still `issued`
+with no approval receipts, and a native run with no pending deployment or
+review history; inside the workflow the ungated check can only confirm that no
+review and no pending gate exist. A gated environment still requires the exact
+CLI approval receipt. The dispatcher's competing-authority scan does not
+re-qualify issued authority that expired before the held producer was created.
+The current-source held-producer reader expects the legacy accounting preflight
+to be skipped and fails closed unless the reviewed workflow restricts that step
+to the `reconcile-risk-accounting` phase.
 This operation and the qualified expired-handoff path within
 `oci-live-data-resume-deploy` pass the exact verified bound successor into
 post-bind upstream revalidation during fresh materialization and both resume
@@ -1059,6 +1069,10 @@ requires an unchanged, valid record with no in-flight approval, source-bound
 policy, workflow and input-hash validation, matching native latest/first-attempt
 identity, complete terminal jobs, run and job completion strictly before the
 held producer began, no pending gates, and two consistent fresh collections.
+Latest and first-attempt run timestamps, and the creation, start and completion
+ordering of runs and jobs, may differ only by GitHub's one-second rounding; job
+completion is still compared exactly with the run end, and run and job
+completion exactly with the held producer.
 Its transport must not bind the held producer or successor; only the same
 fully bound intent may share the qualification. Independent unresolved intents,
 claimed or in-flight records, and any record that fails qualification remain
