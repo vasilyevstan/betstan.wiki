@@ -7,8 +7,10 @@ single-node k3s cluster. Public application images are stored in GitHub
 Container Registry and deployed by immutable digest.
 
 Azure is no longer used. Azure-only provisioning, stage, diagnostic and
-retirement tooling is archived, unexecuted, under `archive/azure/`, and the
-Azure deploy, rollback and migration workflows are disabled. Generic
+retirement tooling is archived, unexecuted, under `archive/azure/`. The legacy
+AKS / Docker Hub lane (`production-deploy`, `production-rollback`, Docker Hub
+images, `infra/k8s-prod/`, `infra/k8s-stage/`) is retired and removed, and the
+Azure migration workflows are disabled. Generic
 delivery-safety helpers that still live under `infra/azure/agents/` remain
 active for the OCI flow.
 
@@ -229,6 +231,37 @@ The preload sends the service-sorted immutable public references sequentially
 through the existing k3s CRI path. It uses no registry credentials, alternate
 client, fallback, image deletion, pruning, or APT cleanup.
 
+The one exception is fenced production. A failed release can leave production
+fenced, and the governed diagnosis and CRI reclaim then cannot run because they
+need healthy public reads. Never-deployed candidate images from earlier
+attempts would then fill the root filesystem with no way to free it.
+
+Finalize upgrades ingress-nginx from chart values that contain the unfenced
+`server-snippet`, and Helm's three-way merge overwrites the fenced snippet. A
+held production (every writer Deployment stable at zero, as
+`live-data-maintenance-stan.sh verify-quiesced` checks) therefore gets its write
+fence restored with `fence-writes` right after the upgrade, so it stays
+fenced and held. That is the state `oci-release` recovers from. A healthy or
+fresh cluster fails `verify-quiesced` and is left unchanged.
+
+So, only
+when `fence-status` reports `fence=true`, finalize runs `prune-held` before the
+preload, under the preload's authority (current source and infrastructure run
+only, same finalized instance). `prune-held` removes CRI images that are:
+
+- owned only by `ghcr.io/vasilyevstan/betstan-images` (every tag and digest);
+- not pinned; and
+- not referenced by any container (any state), pod spec or status, workload
+  template, or the ten candidates. Digest-only matches count as references.
+
+Zero-replica ReplicaSets owned by a Deployment are rollout history and do not
+protect images. Each Deployment template still protects the deployed rollback
+generation. System and foreign images are never touched. It logs every removed
+image and the root bytes before and after (`k3s_held_prune=COMPLETE`). A failed
+removal is reported as `KEPT` and not retried. The unchanged 70-percent preload
+and the held checkpoint's residency proof remain the gates. A failed prune
+makes the checkpoint `INELIGIBLE reason=held_prune`.
+
 Every attempted pull has a fresh raw-root byte measurement immediately before
 and after it. Each measurement must satisfy the unchanged exact integer limit
 `usedBytes * 100 <= capacityBytes * 70`; equality passes, while one byte over
@@ -326,7 +359,8 @@ identity with `terminalStatus=RELEASE_ELIGIBLE`, plus top-level
 `thresholdPercent=70`, kubelet node-filesystem bytes, complete stable
 node/root/Mongo mount identity, sealed k3s and container-runtime versions,
 candidate and rollback residency with immutable image IDs and repository
-digests, `publicStateStatus=PASS`, and flat
+digests, `publicStateStatus=PASS` (or `HELD` for a finalize run on fenced
+production; see [Release Orchestration](Release-Orchestration.md#release)), and flat
 `diagnosisChecksumSha256`/`reclaimChecksumSha256` lineage. No-reclaim lineage
 is literally `0`/`none`/`none`. Missing or extra fields and any
 identity, version, checksum, mount, or residency substitution fail closed.
